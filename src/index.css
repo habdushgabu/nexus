@@ -25,7 +25,7 @@ body {
   color: #ffffff !important;
 }
 
-/* Soft blue accents: avatars, icons and category badges */
+/* Soft blue accents */
 .nexus-app [class*="bg-indigo-"],
 .nexus-app [class*="bg-violet-"] {
   background-color: #e7eef8 !important;
@@ -74,34 +74,27 @@ body {
   border-color: #d1d9e3 !important;
 }
 
-/* FIX: Black selected cards and their text must have contrast */
+/* Black cards */
 .nexus-app [class*="bg-black"],
 .nexus-app [class*="bg-gray-900"],
 .nexus-app [class*="bg-slate-900"] {
   color: #ffffff !important;
 }
 
-/* Make text inside selected black cards white too */
 .nexus-app [class*="bg-black"] :is(h1, h2, h3, h4, p, span, strong, small),
 .nexus-app [class*="bg-gray-900"] :is(h1, h2, h3, h4, p, span, strong, small),
 .nexus-app [class*="bg-slate-900"] :is(h1, h2, h3, h4, p, span, strong, small) {
   color: #ffffff !important;
 }
 
-/* Selected black card hover */
+/* Black card hover */
 .nexus-app [class*="bg-black"]:hover,
 .nexus-app [class*="bg-gray-900"]:hover,
 .nexus-app [class*="bg-slate-900"]:hover {
   background-color: #262626 !important;
 }
 
-/* Preserve the actual map and its controls */
-.nexus-app .leaflet-container,
-.nexus-app .leaflet-container * {
-  color: revert;
-}
-
-/* FINAL FIX: readable text inside selected Local Map resource cards */
+/* Additional text contrast inside black cards */
 .nexus-app [class*="bg-black"] *,
 .nexus-app [class*="bg-gray-9"] *,
 .nexus-app [class*="bg-slate-9"] *,
@@ -109,7 +102,7 @@ body {
   color: #ffffff !important;
 }
 
-/* Keep secondary information readable but slightly softer */
+/* Secondary information */
 .nexus-app [class*="bg-black"] p,
 .nexus-app [class*="bg-gray-9"] p,
 .nexus-app [class*="bg-slate-9"] p,
@@ -117,9 +110,26 @@ body {
   color: #dbe5f2 !important;
 }
 
-/* Preserve the soft-blue icon backgrounds */
+/* FIX: Keep text and icons visible inside white buttons on black cards */
+.nexus-app [class*="bg-black"] button.bg-white,
+.nexus-app [class*="bg-black"] button.bg-white *,
+.nexus-app [class*="bg-gray-9"] button.bg-white,
+.nexus-app [class*="bg-gray-9"] button.bg-white *,
+.nexus-app [class*="bg-slate-9"] button.bg-white,
+.nexus-app [class*="bg-slate-9"] button.bg-white * {
+  color: #111111 !important;
+}
+
+/* Preserve soft-blue icon backgrounds */
 .nexus-app [class*="bg-black"] [class*="bg-indigo-"],
 .nexus-app [class*="bg-gray-9"] [class*="bg-indigo-"],
 .nexus-app [class*="bg-slate-9"] [class*="bg-indigo-"] {
   background-color: #e7eef8 !important;
+  color: #183153 !important;
+}
+
+/* Preserve Local Map styling */
+.nexus-app .leaflet-container,
+.nexus-app .leaflet-container * {
+  color: revert;
 }
