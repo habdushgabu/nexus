@@ -1,16 +1,71 @@
-# React + Vite
+# Nexus
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Your community. Your network. Your space.**
 
-Currently, two official plugins are available:
+Nexus is a community-focused platform designed to bring people together by centralizing communication, local information, community resources, and shared problem-solving.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Our initial prototype focuses on the IIIT Bhopal community, with the vision of extending the platform to other campuses, residential societies, and local communities.
 
-## React Compiler
+## Key Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Dashboard:** A central overview of community activity and important updates.
+- **Community Issues:** Report, browse, and track local community problems.
+- **Local Map:** Explore important community locations and nearby resources.
+- **Interactions:** A dedicated space for community engagement.
+- **Announcements:** Access important community updates.
+- **Members:** A community-oriented member section.
 
-## Expanding the Oxlint configuration
+## Technology Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- React
+- Vite
+- JavaScript
+- Tailwind CSS
+- Leaflet and React Leaflet
+- Open Location Code
+- Lucide React
+
+## Current Project Status
+
+This is an initial frontend prototype developed for the AWS Campus to Cloud Hackathon 2026–27.
+
+Some features currently use simulated data and browser-local storage. Backend integration, real-time collaboration, and production authentication are planned for future development.
+
+## Run Locally
+
+Clone the repository:
+
+```bash
+git clone https://github.com/habdushgabu/nexus.git
+cd nexus
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Build for production:
+
+```bash
+npm run build
+```
+
+## Deployment
+
+The project is intended to be deployed using AWS Amplify Hosting.
+
+## Vision
+
+Nexus aims to make communities more connected, informed, and collaborative by giving members one shared digital space to communicate, discover resources, and solve problems.
+
+---
+
+**Nexus — Your community. Your network. Your space.**
