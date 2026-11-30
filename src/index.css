@@ -8,5 +8,118 @@
 body {
   margin: 0;
   font-family: Inter, system-ui, sans-serif;
-  background: #f8fafc;
+  background: #ffffff;
+  color: #111111;
+}
+
+.nexus-app {
+  color: #111111;
+}
+
+/* Primary action buttons */
+.nexus-app button[class*="bg-indigo-"],
+.nexus-app button[class*="bg-violet-"],
+.nexus-app button[class*="bg-blue-"],
+.nexus-app button[class*="bg-emerald-"] {
+  background-color: #000000 !important;
+  color: #ffffff !important;
+}
+
+/* Soft blue accents: avatars, icons and category badges */
+.nexus-app [class*="bg-indigo-"],
+.nexus-app [class*="bg-violet-"] {
+  background-color: #e7eef8 !important;
+  color: #183153 !important;
+}
+
+/* Neutralise other coloured backgrounds */
+.nexus-app [class*="bg-emerald-"],
+.nexus-app [class*="bg-green-"],
+.nexus-app [class*="bg-rose-"],
+.nexus-app [class*="bg-red-"],
+.nexus-app [class*="bg-amber-"],
+.nexus-app [class*="bg-yellow-"],
+.nexus-app [class*="bg-orange-"],
+.nexus-app [class*="bg-blue-"],
+.nexus-app [class*="bg-sky-"],
+.nexus-app [class*="bg-purple-"],
+.nexus-app [class*="bg-pink-"] {
+  background-color: #f1f3f5 !important;
+  color: #263445 !important;
+}
+
+/* Improve coloured text contrast */
+.nexus-app [class*="text-indigo-"],
+.nexus-app [class*="text-violet-"],
+.nexus-app [class*="text-blue-"],
+.nexus-app [class*="text-sky-"],
+.nexus-app [class*="text-emerald-"],
+.nexus-app [class*="text-green-"],
+.nexus-app [class*="text-rose-"],
+.nexus-app [class*="text-red-"],
+.nexus-app [class*="text-amber-"],
+.nexus-app [class*="text-orange-"],
+.nexus-app [class*="text-purple-"],
+.nexus-app [class*="text-pink-"] {
+  color: #263445 !important;
+}
+
+/* Neutral borders */
+.nexus-app [class*="border-indigo-"],
+.nexus-app [class*="border-violet-"],
+.nexus-app [class*="border-blue-"],
+.nexus-app [class*="border-emerald-"],
+.nexus-app [class*="border-rose-"],
+.nexus-app [class*="border-amber-"] {
+  border-color: #d1d9e3 !important;
+}
+
+/* FIX: Black selected cards and their text must have contrast */
+.nexus-app [class*="bg-black"],
+.nexus-app [class*="bg-gray-900"],
+.nexus-app [class*="bg-slate-900"] {
+  color: #ffffff !important;
+}
+
+/* Make text inside selected black cards white too */
+.nexus-app [class*="bg-black"] :is(h1, h2, h3, h4, p, span, strong, small),
+.nexus-app [class*="bg-gray-900"] :is(h1, h2, h3, h4, p, span, strong, small),
+.nexus-app [class*="bg-slate-900"] :is(h1, h2, h3, h4, p, span, strong, small) {
+  color: #ffffff !important;
+}
+
+/* Selected black card hover */
+.nexus-app [class*="bg-black"]:hover,
+.nexus-app [class*="bg-gray-900"]:hover,
+.nexus-app [class*="bg-slate-900"]:hover {
+  background-color: #262626 !important;
+}
+
+/* Preserve the actual map and its controls */
+.nexus-app .leaflet-container,
+.nexus-app .leaflet-container * {
+  color: revert;
+}
+
+/* FINAL FIX: readable text inside selected Local Map resource cards */
+.nexus-app [class*="bg-black"] *,
+.nexus-app [class*="bg-gray-9"] *,
+.nexus-app [class*="bg-slate-9"] *,
+.nexus-app [class*="bg-neutral-9"] * {
+  color: #ffffff !important;
+}
+
+/* Keep secondary information readable but slightly softer */
+.nexus-app [class*="bg-black"] p,
+.nexus-app [class*="bg-gray-9"] p,
+.nexus-app [class*="bg-slate-9"] p,
+.nexus-app [class*="bg-neutral-9"] p {
+  color: #dbe5f2 !important;
+}
+
+/* Preserve the soft-blue icon backgrounds */
+.nexus-app [class*="bg-black"] [class*="bg-indigo-"],
+.nexus-app [class*="bg-gray-9"] [class*="bg-indigo-"],
+.nexus-app [class*="bg-slate-9"] [class*="bg-indigo-"] {
+  background-color: #e7eef8 !important;
 }

@@ -213,6 +213,7 @@ export default function LocalMap() {
   return (
     <div className="mx-auto max-w-[1500px] space-y-6">
 
+      {/* Page heading */}
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="text-2xl font-extrabold text-slate-900">
@@ -223,21 +224,22 @@ export default function LocalMap() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2 rounded-xl bg-emerald-50 px-4 py-2 text-xs font-bold text-emerald-700">
-          <span className="h-2 w-2 rounded-full bg-emerald-500" />
+        <div className="flex items-center gap-2 rounded-xl bg-slate-100 px-4 py-2 text-xs font-bold text-slate-800">
+          <span className="h-2 w-2 rounded-full bg-slate-500" />
           OpenStreetMap
         </div>
       </div>
 
+      {/* Category filters */}
       <div className="flex flex-wrap gap-2">
         {categories.map(category => (
           <button
             key={category}
             onClick={() => setFilter(category)}
-            className={`rounded-full px-4 py-2 text-xs font-bold ${
+            className={`rounded-full border px-4 py-2 text-xs font-bold transition ${
               filter === category
-                ? 'bg-indigo-600 text-white'
-                : 'border border-slate-200 bg-white text-slate-500 hover:border-indigo-300'
+                ? 'border-black bg-black text-white'
+                : 'border-slate-200 bg-white text-slate-600 hover:border-slate-400 hover:bg-slate-50'
             }`}
           >
             {category}
@@ -245,8 +247,10 @@ export default function LocalMap() {
         ))}
       </div>
 
+      {/* Map and resource directory */}
       <div className="grid gap-5 xl:grid-cols-[1fr_350px]">
 
+        {/* Map - functionality and tiles unchanged */}
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
           <div className="relative h-[520px] w-full">
 
@@ -305,8 +309,10 @@ export default function LocalMap() {
           </div>
         </div>
 
+        {/* Resource directory */}
         <div className="space-y-4">
 
+          {/* Search */}
           <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3">
             <Search size={17} className="text-slate-400" />
             <input
@@ -317,46 +323,52 @@ export default function LocalMap() {
             />
           </div>
 
+          {/* Nearby resources */}
           <div className="rounded-2xl border border-slate-200 bg-white p-4">
 
             <div className="mb-4 flex items-center justify-between">
               <h3 className="font-extrabold text-slate-900">
                 Nearby resources
               </h3>
-              <MapPin size={17} className="text-indigo-600" />
+              <MapPin size={17} className="text-slate-700" />
             </div>
 
             <div className="max-h-[430px] space-y-2 overflow-y-auto">
 
               {visiblePlaces.map(place => {
                 const Icon = categoryIcons[place.category] || Building2
+                const isSelected = selected?.id === place.id
 
                 return (
                   <button
                     key={place.id}
                     onClick={() => focusPlace(place)}
                     className={`w-full rounded-xl border p-3 text-left transition ${
-                      selected?.id === place.id
-                        ? 'border-indigo-300 bg-indigo-50'
-                        : 'border-slate-100 hover:border-indigo-200 hover:bg-slate-50'
+                      isSelected
+                        ? 'border-slate-300 bg-slate-100'
+                        : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'
                     }`}
                   >
                     <div className="flex items-start gap-3">
-                      <div className="rounded-xl bg-indigo-50 p-2.5 text-indigo-600">
+
+                      <div className="rounded-xl bg-[#e7eef8] p-2.5 text-[#183153]">
                         <Icon size={18} />
                       </div>
 
                       <div className="min-w-0">
-                        <p className="text-sm font-bold text-slate-800">
+                        <p className="text-sm font-bold text-slate-900">
                           {place.name}
                         </p>
-                        <p className="mt-1 text-xs text-slate-400">
+
+                        <p className="mt-1 text-xs text-slate-500">
                           {place.category}
                         </p>
-                        <p className="mt-1 text-[10px] text-emerald-600">
+
+                        <p className="mt-1 text-[10px] text-slate-600">
                           Plus Code: {place.plusCode}
                         </p>
                       </div>
+
                     </div>
                   </button>
                 )
@@ -371,9 +383,11 @@ export default function LocalMap() {
             )}
           </div>
 
+          {/* Selected resource details */}
           {selected && (
-            <div className="rounded-2xl border border-indigo-100 bg-indigo-50 p-4">
-              <p className="text-xs font-bold uppercase tracking-wider text-indigo-600">
+            <div className="rounded-2xl border border-slate-200 bg-[#e7eef8] p-4">
+
+              <p className="text-xs font-bold uppercase tracking-wider text-[#183153]">
                 Selected resource
               </p>
 
@@ -381,11 +395,11 @@ export default function LocalMap() {
                 {selected.name}
               </h4>
 
-              <p className="mt-2 text-xs leading-5 text-slate-600">
+              <p className="mt-2 text-xs leading-5 text-slate-700">
                 {selected.description}
               </p>
 
-              <p className="mt-2 text-xs text-slate-500">
+              <p className="mt-2 text-xs text-slate-600">
                 Plus Code: {selected.plusCode}
               </p>
 
@@ -393,10 +407,11 @@ export default function LocalMap() {
                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(selected.plusCode + ', MANIT Bhopal')}`}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-3 inline-block text-xs font-bold text-indigo-700 underline"
+                className="mt-3 inline-block text-xs font-bold text-[#183153] underline"
               >
                 Open location in Google Maps
               </a>
+
             </div>
           )}
 
